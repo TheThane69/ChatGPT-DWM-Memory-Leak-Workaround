@@ -1,0 +1,87 @@
+name: Bug or compatibility report
+description: Report a failed preflight, unexpected display change, or measured reset result.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not upload raw logs before reviewing them for usernames, computer names, profile paths, and other personal information. Read `docs/PRIVACY.md` first.
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety checks
+      options:
+        - label: I saved my work before running the mutating reset.
+          required: true
+        - label: I have removed personal information from all pasted output.
+          required: true
+        - label: I did not disable antivirus or endpoint protection for this tool.
+          required: true
+
+  - type: dropdown
+    id: script
+    attributes:
+      label: Script used
+      options:
+        - Protected physical-console v2
+        - Remote-session utility
+        - Read-only diagnostic tool
+    validations:
+      required: true
+
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: Symptoms
+      description: State whether Explorer, Start, text selection, and typing were affected, and whether closing ChatGPT/Codex helped.
+      placeholder: Describe the system-wide behavior and how long the application had been running.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Do not include serial numbers or computer/user names.
+      placeholder: |
+        Windows edition/version/build:
+        Laptop or desktop:
+        GPU(s) and driver version(s):
+        Hybrid graphics mode:
+        Display count/resolution/refresh/HDR:
+        Local console or remote session:
+    validations:
+      required: true
+
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Before and after measurements
+      placeholder: |
+        Before: DWM PID / private MB / handles
+        After: DWM PID / private MB / handles
+        Responsiveness after reset:
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized warnings or errors
+      description: Paste only the relevant, redacted lines and include the exit code when known.
+      render: text
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction pattern
+      description: Explain whether the issue recurs and what reliably triggers or clears it.
+
+  - type: checkboxes
+    id: docs
+    attributes:
+      label: Documentation
+      options:
+        - label: I read the compatibility limits and troubleshooting guide.
+          required: true

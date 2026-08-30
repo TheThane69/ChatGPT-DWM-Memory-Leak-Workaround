@@ -1,0 +1,51 @@
+name: PowerShell syntax
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parse-windows-powershell:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Parse all PowerShell scripts with Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $failed = $false
+          $files = @(Get-ChildItem -Path $env:GITHUB_WORKSPACE -Recurse -File -Filter *.ps1)
+
+          foreach ($file in $files) {
+              $tokens = $null
+              $errors = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile(
+                  $file.FullName,
+                  [ref]$tokens,
+                  [ref]$errors
+              )
+
+              if ($errors.Count -eq 0) {
+                  Write-Host "PASS $($file.FullName)"
+                  continue
+              }
+
+              $failed = $true
+              foreach ($parseError in $errors) {
+                  Write-Error "$($parseError.Extent.File):$($parseError.Extent.StartLineNumber): $($parseError.Message)"
+              }
+          }
+
+          if ($files.Count -eq 0) {
+              Write-Error 'No PowerShell scripts were found.'
+              exit 1
+          }
+
+          if ($failed) { exit 1 }
+          Write-Host "Parsed $($files.Count) PowerShell script(s) successfully."
